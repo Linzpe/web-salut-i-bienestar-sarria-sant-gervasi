@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salut i Benestar S.G. · Sarrià-Sant Gervasi</title>
+  <meta name="description" content="Centro de masaje y bienestar en el corazón de Sarrià-Sant Gervasi, Barcelona. Masaje terapéutico, relajante, descontracturante y drenaje linfático." />
+  <meta property="og:title" content="Salut i Benestar S.G. · Sarrià-Sant Gervasi" />
+  <meta property="og:description" content="Centro de masaje y bienestar en Barcelona. Reserva tu sesión." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand:       #2D4A3E;
+      --brand-mid:   #3D6357;
+      --brand-light: #5A8A74;
+      --accent:      #C4956A;
+      --accent-soft: #E8D5BF;
+      --bg:          #FAFAF8;
+      --surface:     #F2EFE9;
+      --muted:       #9A9485;
+      --text:        #1C1C1A;
+      --font-head:   'Cormorant Garamond', Georgia, serif;
+      --font-body:   'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); background: var(--bg); color: var(--text); font-weight: 300; }
+
+    /* ── HERO ── */
+    .hero {
+      display: grid;
+      grid-template-columns: 42% 58%;
+      min-height: 100svh;
+    }
+    .hero-left {
+      background: var(--brand);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 3rem 3rem 3rem 3.5rem;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-left::after {
+      content: '';
+      position: absolute;
+      right: -1px;
+      top: 0;
+      width: 1px;
+      height: 100%;
+      background: rgba(196,149,106,0.25);
+    }
+    .hero-nav {
+      display: flex;
+      gap: 2rem;
+    }
+    .hero-nav a {
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .hero-nav a:hover { color: var(--accent-soft); }
+
+    .hero-title-block {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4rem 0 2rem;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+    }
+    .hero-name {
+      font-family: var(--font-head);
+      font-weight: 300;
+      font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+      line-height: 1.05;
+      color: #FAFAF8;
+      letter-spacing: -0.01em;
+    }
+    .hero-name em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--accent-soft);
+      display: block;
+    }
+    .hero-tagline {
+      margin-top: 2.5rem;
+      font-family: var(--font-head);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.6;
+      max-width: 280px;
+    }
+    .hero-cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.95rem 1.8rem;
+      transition: background 0.25s, transform 0.2s;
+      width: fit-content;
+    }
+    .btn-primary:hover { background: #b3845a; transform: translateY(-1px); }
+    .btn-ghost {
+      color: rgba(255,255,255,0.45);
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .btn-ghost:hover { color: rgba(255,255,255,0.8); }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .hero-right::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(45,74,62,0.15) 0%, transparent 40%);
+    }
+
+    /* ── INTRO STRIP ── */
+    .intro-strip {
+      background: var(--accent-soft);
+      padding: 2.5rem 6rem;
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+      border-top: 1px solid rgba(196,149,106,0.3);
+    }
+    .intro-strip-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex: 1;
+    }
+    .intro-strip-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+    .intro-strip-text {
+      font-family: var(--font-head);
+      font-size: 1rem;
+      line-height: 1.4;
+      color: #5A4030;
+    }
+    .intro-strip-divider {
+      width: 1px;
+      height: 3rem;
+      background: rgba(196,149,106,0.4);
+    }
+
+    /* ── SECTION LAYOUT ── */
+    section { padding: 7rem 6rem; }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    .section-title {
+      font-family: var(--font-head);
+      font-weight: 400;
+      font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+      line-height: 1.1;
+      color: var(--brand);
+      letter-spacing: -0.01em;
+    }
+    .section-title em { font-style: italic; font-weight: 300; }
+
+    /* ── SERVICIS ── */
+    #serveis {
+      background: var(--bg);
+    }
+    .serveis-grid {
+      margin-top: 4rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1px solid #E0DDD6;
+    }
+    .servei-card {
+      padding: 2.5rem 2rem;
+      border-right: 1px solid #E0DDD6;
+      position: relative;
+      transition: background 0.3s;
+    }
+    .servei-card:last-child { border-right: none; }
+    .servei-card:hover { background: var(--surface); }
+    .servei-num {
+      font-family: var(--font-head);
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: rgba(196,149,106,0.25);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+    .servei-name {
+      font-family: var(--font-head);
+      font-weight: 500;
+      font-size: 1.35rem;
+      color: var(--brand);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .servei-desc {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+    .servei-line {
+      width: 2rem;
+      height: 1px;
+      background: var(--accent);
+      margin: 1.25rem 0;
+    }
+
+    /* ── ESPAI ── */
+    #espai {
+      background: var(--brand);
+      padding: 0;
+    }
+    .espai-inner {
+      display: grid;
+      grid-template-columns: 50% 50%;
+      min-height: 70vh;
+    }
+    .espai-photos {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 2px;
+    }
+    .espai-photos img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.92);
+      transition: filter 0.3s;
+    }
+    .espai-photos img:hover { filter: brightness(1); }
+    .espai-text {
+      padding: 5rem 5rem 5rem 6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .espai-text .section-label { color: var(--accent); }
+    .espai-text .section-title { color: #FAFAF8; }
+    .espai-text .section-title em { color: var(--accent-soft); }
+    .espai-body {
+      margin-top: 2rem;
+      font-family: var(--font-head);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.8;
+      max-width: 360px;
+    }
+    .espai-address {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .espai-address p {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.8;
+      letter-spacing: 0.05em;
+    }
+    .espai-address strong {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    /* ── HORARIS ── */
+    #horaris {
+      background: var(--surface);
+    }
+    .horaris-grid {
+      margin-top: 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .horari-table { width: 100%; }
+    .horari-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid #E0DDD6;
+    }
+    .horari-row:first-child { border-top: 1px solid #E0DDD6; }
+    .horari-dia {
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      color: var(--brand);
+      font-weight: 400;
+    }
+    .horari-hora {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .horari-hora.tancat {
+      color: rgba(154,148,133,0.5);
+      font-style: italic;
+    }
+    .contact-block {
+      background: var(--brand);
+      padding: 3rem;
+    }
+    .contact-block .section-label { color: var(--accent); }
+    .contact-title {
+      font-family: var(--font-head);
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: #FAFAF8;
+      line-height: 1.2;
+      margin-bottom: 2rem;
+    }
+    .contact-title em { font-style: italic; color: var(--accent-soft); }
+    .contact-wa {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(255,255,255,0.07);
+      padding: 1.25rem 1.5rem;
+      text-decoration: none;
+      transition: background 0.2s;
+      margin-bottom: 0.75rem;
+    }
+    .contact-wa:hover { background: rgba(255,255,255,0.12); }
+    .contact-wa-icon {
+      width: 2rem;
+      height: 2rem;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-wa-text {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.9);
+      letter-spacing: 0.05em;
+    }
+    .contact-wa-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    /* ── MAP ── */
+    .map-wrap {
+      filter: grayscale(30%) contrast(1.05);
+      height: 320px;
+    }
+    .map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text);
+      padding: 3rem 6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-name {
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.05em;
+    }
+    .footer-meta {
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.1em;
+      text-align: right;
+      line-height: 1.8;
+    }
+
+    /* ── FLOATING WA ── */
+    .wa-float {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 3.25rem;
+      height: 3.25rem;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+      z-index: 999;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .wa-float:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 28px rgba(37,211,102,0.5);
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 55vw;
+      }
+      .hero-left {
+        padding: 2.5rem 2rem;
+      }
+      .hero-left::after { display: none; }
+      .hero-nav { gap: 1.5rem; }
+      .hero-title-block { padding: 2.5rem 0 2rem; }
+      .hero-name { font-size: clamp(2.4rem, 8vw, 3.5rem); }
+
+      .intro-strip {
+        padding: 2rem;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      .intro-strip-divider { width: 3rem; height: 1px; }
+
+      section { padding: 4rem 2rem; }
+
+      .serveis-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .servei-card { border-right: none; border-bottom: 1px solid #E0DDD6; }
+      .servei-card:nth-child(odd) { border-right: 1px solid #E0DDD6; }
+
+      .espai-inner {
+        grid-template-columns: 1fr;
+        grid-template-rows: 50vw auto;
+      }
+      .espai-photos { grid-template-rows: 1fr; }
+      .espai-photos img:last-child { display: none; }
+      .espai-text { padding: 3rem 2rem; }
+
+      .horaris-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      footer {
+        padding: 2.5rem 2rem;
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+      }
+      .footer-meta { text-align: center; }
+    }
+
+    @media (max-width: 600px) {
+      .serveis-grid { grid-template-columns: 1fr; }
+      .servei-card { border-right: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════════════ HERO ════════════════════════════════ -->
+  <section class="hero" id="inicio">
+    <div class="hero-left">
+      <nav class="hero-nav">
+        <a href="#servicios">Servicios</a>
+        <a href="#espacio">El espacio</a>
+        <a href="#horarios">Horarios</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="hero-title-block">
+        <p class="hero-eyebrow">Sarrià · Sant Gervasi · Barcelona</p>
+        <h1 class="hero-name">
+          Salut<br>i Benestar
+          <em>S.G.</em>
+        </h1>
+        <p class="hero-tagline">Un espacio pensado para tu descanso y la recuperación de tu cuerpo.</p>
+      </div>
+
+      <div class="hero-cta-group">
+        <a href="https://wa.me/34679844749" target="_blank" class="btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Reservar ahora
+        </a>
+        <a href="tel:+34679844749" class="btn-ghost">↓ O llámanos al 679 844 749</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <img src="foto4.png" alt="Sala de tratamientos Salut i Benestar S.G." />
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════ INTRO STRIP ════════════════════════ -->
+  <div class="intro-strip">
+    <div class="intro-strip-item">
+      <div class="intro-strip-icon">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+      </div>
+      <p class="intro-strip-text">Carrer del Riu de l'Or, 37<br>Sarrià-Sant Gervasi, Barcelona</p>
+    </div>
+    <div class="intro-strip-divider"></div>
+    <div class="intro-strip-item">
+      <div class="intro-strip-icon">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <p class="intro-strip-text">Lunes a jueves 9:00–21:00<br>Viernes 9:00–16:00</p>
+    </div>
+    <div class="intro-strip-divider"></div>
+    <div class="intro-strip-item">
+      <div class="intro-strip-icon">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012 .93h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.78a16 16 0 006.13 6.13l1.21-1.21a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+      </div>
+      <p class="intro-strip-text">679 844 749<br>WhatsApp disponible</p>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════ SERVEIS ════════════════════════════ -->
+  <section id="servicios">
+    <p class="section-label">Lo que ofrecemos</p>
+    <h2 class="section-title">Nuestros<br><em>servicios</em></h2>
+
+    <div class="serveis-grid">
+      <div class="servei-card">
+        <div class="servei-num">01</div>
+        <h3 class="servei-name">Masaje Terapéutico</h3>
+        <div class="servei-line"></div>
+        <p class="servei-desc">Técnicas manuales orientadas a tratar dolores musculares, contracturas y lesiones. Adaptado a las necesidades de cada persona.</p>
+      </div>
+      <div class="servei-card">
+        <div class="servei-num">02</div>
+        <h3 class="servei-name">Masaje Relajante</h3>
+        <div class="servei-line"></div>
+        <p class="servei-desc">Sesión de bienestar para reducir el estrés y la tensión acumulada. Un momento de paz y desconexión para el cuerpo y la mente.</p>
+      </div>
+      <div class="servei-card">
+        <div class="servei-num">03</div>
+        <h3 class="servei-name">Masaje Descontracturante</h3>
+        <div class="servei-line"></div>
+        <p class="servei-desc">Trabajo profundo sobre las zonas de tensión para liberar nudos musculares y recuperar la movilidad natural.</p>
+      </div>
+      <div class="servei-card">
+        <div class="servei-num">04</div>
+        <h3 class="servei-name">Drenaje Linfático</h3>
+        <div class="servei-line"></div>
+        <p class="servei-desc">Masaje suave y rítmico que favorece la circulación linfática, reduce la retención de líquidos y mejora la sensación de pesadez.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════ ESPAI ══════════════════════════════ -->
+  <div id="espacio">
+    <div class="espai-inner">
+      <div class="espai-photos">
+        <img src="foto1.png" alt="Sala de tratamientos" />
+        <img src="foto2.png" alt="Interior del centro" />
+      </div>
+      <div class="espai-text">
+        <p class="section-label">Nuestro centro</p>
+        <h2 class="section-title" style="color:#FAFAF8">Un espacio<br><em style="color:var(--accent-soft)">hecho para ti</em></h2>
+        <p class="espai-body">
+          Un entorno limpio, acogedor y discreto en el corazón de Sarrià-Sant Gervasi. Cada detalle está pensado para ofrecerte una experiencia de bienestar auténtica.
+        </p>
+        <div class="espai-address">
+          <strong>Dirección</strong>
+          <p>Carrer del Riu de l'Or, 37<br>Sarrià-Sant Gervasi, 08034 Barcelona</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════ MAP ════════════════════════════════ -->
+  <div class="map-wrap">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2992.!2d2.1266!3d41.3975!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12a4988b0b3c4a5b%3A0x1!2sCarrer+del+Riu+de+l'Or%2C+37%2C+08034+Barcelona!5e0!3m2!1sca!2ses!4v1"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Ubicación Salut i Benestar S.G.">
+    </iframe>
+  </div>
+
+  <!-- ════════════════════════════════ HORARIS + CONTACTE ════════════════ -->
+  <section id="horarios">
+    <p class="section-label">Cuándo estamos aquí</p>
+    <h2 class="section-title">Horarios y<br><em>contacto</em></h2>
+
+    <div class="horaris-grid">
+      <div>
+        <div class="horari-table">
+          <div class="horari-row">
+            <span class="horari-dia">Lunes</span>
+            <span class="horari-hora">9:00 – 21:00</span>
+          </div>
+          <div class="horari-row">
+            <span class="horari-dia">Martes</span>
+            <span class="horari-hora">9:00 – 21:00</span>
+          </div>
+          <div class="horari-row">
+            <span class="horari-dia">Miércoles</span>
+            <span class="horari-hora">9:00 – 21:00</span>
+          </div>
+          <div class="horari-row">
+            <span class="horari-dia">Jueves</span>
+            <span class="horari-hora">9:00 – 21:00</span>
+          </div>
+          <div class="horari-row">
+            <span class="horari-dia">Viernes</span>
+            <span class="horari-hora">9:00 – 16:00</span>
+          </div>
+          <div class="horari-row">
+            <span class="horari-dia">Sábado</span>
+            <span class="horari-hora tancat">Cerrado</span>
+          </div>
+          <div class="horari-row">
+            <span class="horari-dia">Domingo</span>
+            <span class="horari-hora tancat">Cerrado</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="contacto">
+        <div class="contact-block">
+          <p class="section-label" style="margin-bottom:1rem">Reserva tu sesión</p>
+          <p class="contact-title">Ponte en<br><em>contacto</em></p>
+
+          <a href="https://wa.me/34679844749" target="_blank" class="contact-wa">
+            <div class="contact-wa-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            </div>
+            <div class="contact-wa-text">
+              <span class="contact-wa-label">WhatsApp</span>
+              679 844 749
+            </div>
+          </a>
+
+          <a href="tel:+34679844749" class="contact-wa">
+            <div class="contact-wa-icon" style="background: var(--brand-light);">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012 .93h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.78a16 16 0 006.13 6.13l1.21-1.21a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div class="contact-wa-text">
+              <span class="contact-wa-label">Teléfono</span>
+              679 844 749
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════ FOOTER ═════════════════════════════ -->
+  <footer>
+    <p class="footer-name">Salut i Benestar S.G.</p>
+    <p class="footer-meta">
+      Carrer del Riu de l'Or, 37 · 08034 Barcelona<br>
+      © 2025 Salut i Benestar Sarrià-Sant Gervasi
+    </p>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/34679844749" target="_blank" class="wa-float" aria-label="WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
+
+</body>
+</html>
